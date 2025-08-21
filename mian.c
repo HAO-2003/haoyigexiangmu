@@ -437,10 +437,11 @@ void handleAdminOperations() {
                         printf("错误：卡号必须是10位数字！\n");
                         continue;
                     }
-                    
+                    break;
                     if (findMemberByCardId(cardId) == NULL) {
                         printf("错误：未找到该会员！\n");
                         continue;
+                        break;
                     }
                     break;
                 } while (1);
