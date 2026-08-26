@@ -27,14 +27,23 @@ typedef struct {
     Member members[MAX_MEMBERS];
 } UserData;
 
-// 密码加密函数（简单示例）
+// 使用凯撒位移混淆密码；这不是可用于生产环境的安全加密
 void encryptPassword(const char* plain, char* encrypted, int size) {
-    // 简单加密：实际应用中应使用更安全的加密算法
+    // 实际应用中应改用带盐的密码哈希算法
     int len = strlen(plain);
     for (int i = 0; i < len && i < size - 1; i++) {
         encrypted[i] = plain[i] + 3; // 每个字符ASCII值加3
     }
     encrypted[len < size - 1 ? len : size - 1] = '\0';
+}
+
+int cardTypeFromMenuChoice(int choice, CardType* type) {
+    if (type == NULL || choice < 1 || choice > 3) {
+        return 0;
+    }
+
+    *type = (CardType)(choice - 1);
+    return 1;
 }
 
 // 密码解密函数
@@ -519,7 +528,7 @@ int loadRecords() {
     read = fread(records, sizeof(Record), recordCount, file);
     fclose(file);
     
-    if (read != recordCount) {
+    if (read != (size_t)recordCount) {
         printf("错误：记录数据文件损坏！\n");
         recordCount = 0;
         return 0;
@@ -545,7 +554,7 @@ int saveRecords() {
     written = fwrite(records, sizeof(Record), recordCount, file);
     fclose(file);
     
-    if (written != recordCount) {
+    if (written != (size_t)recordCount) {
         printf("错误：记录数据保存失败！\n");
         return 0;
     }

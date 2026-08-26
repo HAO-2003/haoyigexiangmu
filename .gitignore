@@ -1,6 +1,8 @@
-# 编译产物
+# 编译产物
 *.o
 *.out
+/membership_management
+/tests/test_user_management
 # 临时文件
 *.swp
 # 数据文件（若本地有测试数据，且不想上传）

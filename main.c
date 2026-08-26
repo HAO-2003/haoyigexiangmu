@@ -193,10 +193,11 @@ int inputMemberInfo(Member *member, int isNew) {
         break;
     } while (1);
     
-    // 输入会员类型
+    // 菜单使用 1-3，CardType 枚举使用 0-2
     do {
+        int typeChoice;
         printf("请输入会员类型(1-次卡, 2-月卡, 3-年卡): ");
-        if (scanf("%d", &member->type) != 1) {
+        if (scanf("%d", &typeChoice) != 1) {
             printf("错误：请输入有效的数字！\n");
             // 清空输入缓冲区
             int c;
@@ -204,7 +205,7 @@ int inputMemberInfo(Member *member, int isNew) {
             continue;
         }
         
-        if (member->type < 1 || member->type > 3) {
+        if (!cardTypeFromMenuChoice(typeChoice, &member->type)) {
             printf("错误：会员类型必须是1-3之间的数字！\n");
             continue;
         }
