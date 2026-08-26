@@ -10,6 +10,9 @@ typedef enum {
     YEARLY_CARD   // 年卡
 } CardType;
 
+// 将界面中的 1-3 选项转换为从 0 开始的会员类型枚举
+int cardTypeFromMenuChoice(int choice, CardType* type);
+
 // 会员结构体
 typedef struct {
     char cardId[20];      // 卡号
